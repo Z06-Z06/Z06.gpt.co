@@ -95,11 +95,12 @@ router.post("/conversations/:id/messages", async (req, res) => {
     return;
   }
 
-  // Persist the user message immediately
+  // Persist the user message immediately (with optional image attachment)
   await db.insert(messages).values({
     conversationId: id,
     role: "user",
     content: body.content,
+    imageUrl: body.imageUrl ?? null,
   });
 
   // Build the chat history for the model
@@ -109,15 +110,33 @@ router.post("/conversations/:id/messages", async (req, res) => {
     .where(eq(messages.conversationId, id))
     .orderBy(asc(messages.createdAt));
 
+  type ChatPart =
+    | { type: "text"; text: string }
+    | { type: "image_url"; image_url: { url: string } };
+
   const chatMessages: Array<{
     role: "system" | "user" | "assistant";
-    content: string;
+    content: string | ChatPart[];
   }> = [
     { role: "system", content: SYSTEM_PROMPT },
-    ...priorMessages.map((m) => ({
-      role: m.role as "user" | "assistant" | "system",
-      content: m.content,
-    })),
+    ...priorMessages.map((m) => {
+      if (m.role === "user" && m.imageUrl) {
+        const parts: ChatPart[] = [
+          { type: "image_url", image_url: { url: m.imageUrl } },
+        ];
+        if (m.content && m.content.trim().length > 0) {
+          parts.unshift({ type: "text", text: m.content });
+        }
+        return {
+          role: "user" as const,
+          content: parts,
+        };
+      }
+      return {
+        role: m.role as "user" | "assistant" | "system",
+        content: m.content,
+      };
+    }),
   ];
 
   res.setHeader("Content-Type", "text/event-stream");

@@ -28,6 +28,8 @@ export interface Message {
   conversationId: number;
   role: MessageRole;
   content: string;
+  /** Optional image attachment as a data URL or hosted URL */
+  imageUrl?: string | null;
   createdAt: string;
 }
 
@@ -57,6 +59,8 @@ export interface RenameConversationBody {
 export interface SendOpenaiMessageBody {
   /** @minLength 1 */
   content: string;
+  /** Optional image attachment as a data URL (data:image/...;base64,...) sent with the user message */
+  imageUrl?: string;
 }
 
 export interface Suggestion {

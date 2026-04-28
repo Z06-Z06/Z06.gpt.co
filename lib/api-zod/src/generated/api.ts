@@ -53,6 +53,10 @@ export const GetConversationResponse = zod.object({
       conversationId: zod.number(),
       role: zod.enum(["user", "assistant", "system"]),
       content: zod.string(),
+      imageUrl: zod
+        .string()
+        .nullish()
+        .describe("Optional image attachment as a data URL or hosted URL"),
       createdAt: zod.coerce.date(),
     }),
   ),
@@ -96,6 +100,10 @@ export const ListMessagesResponseItem = zod.object({
   conversationId: zod.number(),
   role: zod.enum(["user", "assistant", "system"]),
   content: zod.string(),
+  imageUrl: zod
+    .string()
+    .nullish()
+    .describe("Optional image attachment as a data URL or hosted URL"),
   createdAt: zod.coerce.date(),
 });
 export const ListMessagesResponse = zod.array(ListMessagesResponseItem);
@@ -109,6 +117,12 @@ export const SendOpenaiMessageParams = zod.object({
 
 export const SendOpenaiMessageBody = zod.object({
   content: zod.string().min(1),
+  imageUrl: zod
+    .string()
+    .optional()
+    .describe(
+      "Optional image attachment as a data URL (data:image\/...;base64,...) sent with the user message",
+    ),
 });
 
 /**

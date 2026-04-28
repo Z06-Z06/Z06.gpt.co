@@ -33,7 +33,7 @@ export function useChat(conversationId: number | null) {
     }
   }, [conversationId]);
 
-  const sendMessage = useCallback(async (content: string) => {
+  const sendMessage = useCallback(async (content: string, imageUrl?: string) => {
     if (!conversationId) return;
 
     if (isStreaming) {
@@ -48,6 +48,7 @@ export function useChat(conversationId: number | null) {
       conversationId,
       role: "user",
       content,
+      imageUrl: imageUrl ?? null,
       createdAt: new Date().toISOString(),
     };
 
@@ -72,7 +73,7 @@ export function useChat(conversationId: number | null) {
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ content }),
+        body: JSON.stringify(imageUrl ? { content, imageUrl } : { content }),
         signal: abortControllerRef.current.signal,
       });
 

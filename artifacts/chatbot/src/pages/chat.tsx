@@ -50,9 +50,9 @@ export default function ChatPage({ onMenuClick }: ChatPageProps) {
     }
   }, [serverMessages, optimisticMessages, streamingMessage]);
 
-  const handleSend = (content: string) => {
+  const handleSend = (content: string, imageUrl?: string) => {
     if (conversationId) {
-      sendMessage(content);
+      sendMessage(content, imageUrl);
     } else {
       // Create new conversation first
       createMutation.mutate(
@@ -60,13 +60,11 @@ export default function ChatPage({ onMenuClick }: ChatPageProps) {
         {
           onSuccess: (newConv) => {
             setLocation(`/c/${newConv.id}`);
-            // We need to wait a tick for the route to change and hooks to reset
             setTimeout(() => {
-              // The new page instance will need to trigger this, which is tricky.
-              // A better pattern for "create and send" is passing initial message via state/query
-              // but for now we'll do a simple window level dispatch or just let the user send it again.
-              // Given constraints, let's implement a small hack: set it in session storage
               sessionStorage.setItem("pending_initial_message", content);
+              if (imageUrl) {
+                sessionStorage.setItem("pending_initial_image", imageUrl);
+              }
             }, 100);
           }
         }
@@ -78,9 +76,11 @@ export default function ChatPage({ onMenuClick }: ChatPageProps) {
   useEffect(() => {
     if (conversationId) {
       const pendingMsg = sessionStorage.getItem("pending_initial_message");
+      const pendingImg = sessionStorage.getItem("pending_initial_image");
       if (pendingMsg) {
         sessionStorage.removeItem("pending_initial_message");
-        sendMessage(pendingMsg);
+        sessionStorage.removeItem("pending_initial_image");
+        sendMessage(pendingMsg, pendingImg ?? undefined);
       }
     }
   }, [conversationId, sendMessage]);

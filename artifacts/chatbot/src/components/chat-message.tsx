@@ -48,6 +48,21 @@ export function ChatMessage({ message, onRetry }: ChatMessageProps) {
           </span>
         </div>
         
+        {message.imageUrl && (
+          <a
+            href={message.imageUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-block max-w-sm rounded-lg overflow-hidden border border-border bg-muted/30 hover:opacity-90 transition-opacity"
+          >
+            <img
+              src={message.imageUrl}
+              alt="attachment"
+              className="block max-h-80 w-auto object-contain"
+            />
+          </a>
+        )}
+
         <div className="prose prose-sm md:prose-base dark:prose-invert max-w-none text-foreground whitespace-pre-wrap leading-relaxed">
           {message.content}
           {message.isStreaming && (

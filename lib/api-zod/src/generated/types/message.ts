@@ -12,5 +12,7 @@ export interface Message {
   conversationId: number;
   role: MessageRole;
   content: string;
+  /** Optional image attachment as a data URL or hosted URL */
+  imageUrl?: string | null;
   createdAt: Date;
 }

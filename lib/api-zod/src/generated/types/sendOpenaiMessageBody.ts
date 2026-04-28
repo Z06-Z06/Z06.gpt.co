@@ -9,4 +9,6 @@
 export interface SendOpenaiMessageBody {
   /** @minLength 1 */
   content: string;
+  /** Optional image attachment as a data URL (data:image/...;base64,...) sent with the user message */
+  imageUrl?: string;
 }
