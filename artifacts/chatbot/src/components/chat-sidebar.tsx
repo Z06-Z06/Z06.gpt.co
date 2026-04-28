@@ -41,6 +41,7 @@ import {
   AlertDialogTitle,
 } from "./ui/alert-dialog";
 import { Input } from "./ui/input";
+import { CloakSettings } from "./cloak-settings";
 
 export function ChatSidebar() {
   const [location, setLocation] = useLocation();
@@ -101,17 +102,18 @@ export function ChatSidebar() {
         </div>
       </ScrollArea>
 
-      {stats && (
-        <div className="p-4 border-t border-border/50 bg-sidebar/50">
-          <div className="flex items-center gap-2 text-xs text-sidebar-foreground/60">
+      <div className="border-t border-border/50 bg-sidebar/50 p-2 space-y-1">
+        <CloakSettings />
+        {stats && (
+          <div className="flex items-center gap-2 text-xs text-sidebar-foreground/60 px-2 py-1.5">
             <Activity className="w-3.5 h-3.5" />
             <div className="flex flex-col">
               <span>{stats.totalConversations} chats</span>
               <span>{stats.totalMessages} messages</span>
             </div>
           </div>
-        </div>
-      )}
+        )}
+      </div>
     </div>
   );
 }
