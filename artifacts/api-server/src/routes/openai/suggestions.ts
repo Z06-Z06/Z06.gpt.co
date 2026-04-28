@@ -50,7 +50,7 @@ export const suggestions = [
   },
   {
     id: "creative-prompt",
-    title: "Spark a creative idea",
+    title: "Get a creative idea",
     prompt:
       "Give me an unexpected creative writing prompt that combines two ideas I would never have put together myself.",
     category: "Create",

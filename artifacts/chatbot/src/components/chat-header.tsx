@@ -117,7 +117,7 @@ export function ChatHeader({ conversation, onMenuClick }: ChatHeaderProps) {
               </div>
             </div>
           ) : (
-            <h1 className="text-sm font-semibold text-foreground">Spark</h1>
+            <h1 className="text-sm font-semibold text-foreground">Z06.co</h1>
           )}
         </div>
 

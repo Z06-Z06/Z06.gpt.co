@@ -147,7 +147,7 @@ export default function ChatPage({ onMenuClick }: ChatPageProps) {
               disabled={createMutation.isPending}
             />
             <div className="text-center mt-2 text-[10px] text-muted-foreground/60">
-              Spark can make mistakes. Consider verifying important information.
+              Z06.co can make mistakes. Consider verifying important information.
             </div>
           </div>
         </div>

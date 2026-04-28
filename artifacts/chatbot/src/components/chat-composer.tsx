@@ -54,7 +54,7 @@ export function ChatComposer({ onSend, isStreaming, onStopStreaming, disabled }:
         value={content}
         onChange={handleInput}
         onKeyDown={handleKeyDown}
-        placeholder="Message Spark..."
+        placeholder="Message Z06.co..."
         className="min-h-[44px] max-h-[200px] border-0 focus-visible:ring-0 resize-none bg-transparent py-3 px-4 shadow-none scrollbar-thin"
         disabled={disabled}
         rows={1}

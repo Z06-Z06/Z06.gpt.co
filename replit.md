@@ -18,7 +18,7 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
 
 ## Artifacts
 
-- **Spark (chatbot)** — React+Vite AI chatbot at `/`, served by the shared API server at `/api`. Streams OpenAI responses over SSE; conversations and messages persist in Postgres via Drizzle.
+- **Z06.co (chatbot)** — React+Vite AI chatbot at `/`, served by the shared API server at `/api`. Streams OpenAI responses over SSE; conversations and messages persist in Postgres via Drizzle.
 
 ## Key Commands
 

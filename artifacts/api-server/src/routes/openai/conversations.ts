@@ -81,7 +81,7 @@ router.get("/conversations/:id/messages", async (req, res) => {
   res.json(rows);
 });
 
-const SYSTEM_PROMPT = `You are Spark, a thoughtful AI assistant. Be helpful, concise, and direct. When appropriate, use short paragraphs and clear structure. Avoid unnecessary preamble.`;
+const SYSTEM_PROMPT = `You are Z06.co, a thoughtful AI assistant. Be helpful, concise, and direct. When appropriate, use short paragraphs and clear structure. Avoid unnecessary preamble.`;
 
 router.post("/conversations/:id/messages", async (req, res) => {
   const { id } = SendOpenaiMessageParams.parse(req.params);

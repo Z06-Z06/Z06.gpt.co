@@ -41,7 +41,7 @@ export function ChatMessage({ message, onRetry }: ChatMessageProps) {
       <div className="flex-1 min-w-0 space-y-2">
         <div className="flex items-center gap-2">
           <span className="font-medium text-sm text-foreground">
-            {isUser ? "You" : "Spark"}
+            {isUser ? "You" : "Z06.co"}
           </span>
           <span className="text-xs text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity">
             {format(new Date(message.createdAt), "h:mm a")}

@@ -38,7 +38,7 @@ export function EmptyState({ onSuggestionClick }: EmptyStateProps) {
           <Sparkles className="w-8 h-8 text-primary" />
         </div>
         <h1 className="text-4xl md:text-5xl font-display font-bold text-foreground mb-4 tracking-tight">
-          Spark
+          Z06.co
         </h1>
         <p className="text-xl text-muted-foreground max-w-lg mx-auto font-light">
           A clear, deliberate space for thinking.
