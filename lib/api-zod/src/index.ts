@@ -1,2 +1,10 @@
 export * from "./generated/api";
-export * from "./generated/types";
+export type {
+  ChatStats,
+  Conversation,
+  ConversationWithMessages,
+  HealthStatus,
+  Message,
+  MessageRole,
+  Suggestion,
+} from "./generated/types";

@@ -14,3 +14,120 @@ import * as zod from "zod";
 export const HealthCheckResponse = zod.object({
   status: zod.string(),
 });
+
+/**
+ * @summary List all conversations
+ */
+export const ListConversationsResponseItem = zod.object({
+  id: zod.number(),
+  title: zod.string(),
+  createdAt: zod.coerce.date(),
+});
+export const ListConversationsResponse = zod.array(
+  ListConversationsResponseItem,
+);
+
+/**
+ * @summary Create a new conversation
+ */
+export const createConversationBodyTitleMax = 200;
+
+export const CreateConversationBody = zod.object({
+  title: zod.string().min(1).max(createConversationBodyTitleMax),
+});
+
+/**
+ * @summary Get conversation with messages
+ */
+export const GetConversationParams = zod.object({
+  id: zod.coerce.number(),
+});
+
+export const GetConversationResponse = zod.object({
+  id: zod.number(),
+  title: zod.string(),
+  createdAt: zod.coerce.date(),
+  messages: zod.array(
+    zod.object({
+      id: zod.number(),
+      conversationId: zod.number(),
+      role: zod.enum(["user", "assistant", "system"]),
+      content: zod.string(),
+      createdAt: zod.coerce.date(),
+    }),
+  ),
+});
+
+/**
+ * @summary Delete a conversation
+ */
+export const DeleteConversationParams = zod.object({
+  id: zod.coerce.number(),
+});
+
+/**
+ * @summary Rename a conversation
+ */
+export const RenameConversationParams = zod.object({
+  id: zod.coerce.number(),
+});
+
+export const renameConversationBodyTitleMax = 200;
+
+export const RenameConversationBody = zod.object({
+  title: zod.string().min(1).max(renameConversationBodyTitleMax),
+});
+
+export const RenameConversationResponse = zod.object({
+  id: zod.number(),
+  title: zod.string(),
+  createdAt: zod.coerce.date(),
+});
+
+/**
+ * @summary List messages in a conversation
+ */
+export const ListMessagesParams = zod.object({
+  id: zod.coerce.number(),
+});
+
+export const ListMessagesResponseItem = zod.object({
+  id: zod.number(),
+  conversationId: zod.number(),
+  role: zod.enum(["user", "assistant", "system"]),
+  content: zod.string(),
+  createdAt: zod.coerce.date(),
+});
+export const ListMessagesResponse = zod.array(ListMessagesResponseItem);
+
+/**
+ * @summary Send a message and stream the AI response (SSE)
+ */
+export const SendOpenaiMessageParams = zod.object({
+  id: zod.coerce.number(),
+});
+
+export const SendOpenaiMessageBody = zod.object({
+  content: zod.string().min(1),
+});
+
+/**
+ * @summary Curated starter prompts for empty state
+ */
+export const ListSuggestionsResponseItem = zod.object({
+  id: zod.string(),
+  title: zod.string(),
+  prompt: zod.string(),
+  category: zod.string(),
+});
+export const ListSuggestionsResponse = zod.array(ListSuggestionsResponseItem);
+
+/**
+ * @summary Aggregate chat statistics
+ */
+export const GetChatStatsResponse = zod.object({
+  totalConversations: zod.number(),
+  totalMessages: zod.number(),
+  totalUserMessages: zod.number(),
+  totalAssistantMessages: zod.number(),
+});

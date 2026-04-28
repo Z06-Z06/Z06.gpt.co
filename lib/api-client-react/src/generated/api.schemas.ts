@@ -8,3 +8,67 @@
 export interface HealthStatus {
   status: string;
 }
+
+export interface Conversation {
+  id: number;
+  title: string;
+  createdAt: string;
+}
+
+export type MessageRole = (typeof MessageRole)[keyof typeof MessageRole];
+
+export const MessageRole = {
+  user: "user",
+  assistant: "assistant",
+  system: "system",
+} as const;
+
+export interface Message {
+  id: number;
+  conversationId: number;
+  role: MessageRole;
+  content: string;
+  createdAt: string;
+}
+
+export interface ConversationWithMessages {
+  id: number;
+  title: string;
+  createdAt: string;
+  messages: Message[];
+}
+
+export interface CreateConversationBody {
+  /**
+   * @minLength 1
+   * @maxLength 200
+   */
+  title: string;
+}
+
+export interface RenameConversationBody {
+  /**
+   * @minLength 1
+   * @maxLength 200
+   */
+  title: string;
+}
+
+export interface SendOpenaiMessageBody {
+  /** @minLength 1 */
+  content: string;
+}
+
+export interface Suggestion {
+  id: string;
+  title: string;
+  prompt: string;
+  category: string;
+}
+
+export interface ChatStats {
+  totalConversations: number;
+  totalMessages: number;
+  totalUserMessages: number;
+  totalAssistantMessages: number;
+}

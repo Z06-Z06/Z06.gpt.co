@@ -6,4 +6,13 @@
  * OpenAPI spec version: 0.1.0
  */
 
+export * from "./chatStats";
+export * from "./conversation";
+export * from "./conversationWithMessages";
+export * from "./createConversationBody";
 export * from "./healthStatus";
+export * from "./message";
+export * from "./messageRole";
+export * from "./renameConversationBody";
+export * from "./sendOpenaiMessageBody";
+export * from "./suggestion";
