@@ -116,11 +116,18 @@ router.post("/conversations/:id/messages", async (req, res) => {
   });
 
   // Build the chat history for the model
-  const priorMessages = await db
+  const allPriorMessages = await db
     .select()
     .from(messages)
     .where(eq(messages.conversationId, id))
     .orderBy(asc(messages.createdAt));
+
+  // Keep history small: only send the last 20 turns to the model.
+  const MAX_HISTORY = 20;
+  const priorMessages =
+    allPriorMessages.length > MAX_HISTORY
+      ? allPriorMessages.slice(allPriorMessages.length - MAX_HISTORY)
+      : allPriorMessages;
 
   type ChatPart =
     | { type: "text"; text: string }
