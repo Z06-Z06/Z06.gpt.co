@@ -171,6 +171,13 @@ export function ChatComposer({ onSend, isStreaming, onStopStreaming, disabled }:
         </div>
       )}
 
+      <div className="text-[10px] text-muted-foreground/70 mb-1 px-1 hidden sm:block">
+        Tip: paste a link to read it · type{" "}
+        <span className="font-mono bg-muted/60 px-1 rounded">/image a cat in space</span>{" "}
+        to generate · attach an image and use{" "}
+        <span className="font-mono bg-muted/60 px-1 rounded">/edit add sunglasses</span>{" "}
+        to edit.
+      </div>
       <div className="relative w-full flex items-end gap-1 bg-background border border-border rounded-xl shadow-sm focus-within:ring-1 focus-within:ring-ring focus-within:border-ring transition-all overflow-hidden p-1">
         <input
           ref={fileInputRef}

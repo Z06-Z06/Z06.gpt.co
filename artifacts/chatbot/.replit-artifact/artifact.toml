@@ -1,6 +1,6 @@
 kind = "web"
 previewPath = "/"
-title = "AI Chatbot"
+title = "Z06.co"
 version = "1.0.0"
 id = "artifacts/chatbot"
 router = "path"

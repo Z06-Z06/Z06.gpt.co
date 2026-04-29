@@ -34,11 +34,28 @@ export default function ChatPage({ onMenuClick }: ChatPageProps) {
 
   const { 
     sendMessage, 
+    generateImage,
     isStreaming, 
     optimisticMessages, 
     streamingMessage, 
     stopStreaming 
   } = useChat(conversationId);
+
+  const dispatchSend = (content: string, imageUrl?: string) => {
+    const trimmed = content.trim();
+    const imageMatch = trimmed.match(/^\/(image|img|edit)\s+([\s\S]+)$/i);
+    if (imageMatch) {
+      const prompt = imageMatch[2].trim();
+      if (prompt.length > 0) {
+        generateImage(prompt, imageUrl);
+        return;
+      }
+    }
+    if (imageUrl && /^\/(edit)\b/i.test(trimmed) === false && trimmed.length === 0) {
+      // image-only message handled by sendMessage path (asks model to look at it)
+    }
+    sendMessage(content, imageUrl);
+  };
 
   const scrollRef = useRef<HTMLDivElement>(null);
   const bottomRef = useRef<HTMLDivElement>(null);
@@ -52,7 +69,7 @@ export default function ChatPage({ onMenuClick }: ChatPageProps) {
 
   const handleSend = (content: string, imageUrl?: string) => {
     if (conversationId) {
-      sendMessage(content, imageUrl);
+      dispatchSend(content, imageUrl);
     } else {
       // Create new conversation first
       createMutation.mutate(
@@ -80,10 +97,11 @@ export default function ChatPage({ onMenuClick }: ChatPageProps) {
       if (pendingMsg) {
         sessionStorage.removeItem("pending_initial_message");
         sessionStorage.removeItem("pending_initial_image");
-        sendMessage(pendingMsg, pendingImg ?? undefined);
+        dispatchSend(pendingMsg, pendingImg ?? undefined);
       }
     }
-  }, [conversationId, sendMessage]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [conversationId]);
 
   // Combine and sort messages
   const allMessages = [...serverMessages];

@@ -149,6 +149,93 @@ export function useChat(conversationId: number | null) {
     }
   }, [conversationId, isStreaming, queryClient, toast]);
 
+  const generateImage = useCallback(
+    async (prompt: string, baseImageUrl?: string) => {
+      if (!conversationId) return;
+      if (isStreaming) return;
+
+      const tempUserMsgId = -Date.now();
+      const tempAssistantMsgId = tempUserMsgId - 1;
+      const isEdit = !!baseImageUrl;
+
+      const newOptimisticUserMsg: OptimisticMessage = {
+        id: tempUserMsgId,
+        conversationId,
+        role: "user",
+        content: isEdit ? `/edit ${prompt}` : `/image ${prompt}`,
+        imageUrl: baseImageUrl ?? null,
+        createdAt: new Date().toISOString(),
+      };
+
+      const newOptimisticAssistantMsg: OptimisticMessage = {
+        id: tempAssistantMsgId,
+        conversationId,
+        role: "assistant",
+        content: isEdit
+          ? "Editing your image..."
+          : "Creating your image...",
+        createdAt: new Date().toISOString(),
+        isStreaming: true,
+      };
+
+      setOptimisticMessages((prev) => [
+        ...prev,
+        newOptimisticUserMsg,
+        newOptimisticAssistantMsg,
+      ]);
+      setIsStreaming(true);
+
+      try {
+        const response = await fetch(
+          `${import.meta.env.BASE_URL}api/openai/conversations/${conversationId}/image`,
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(
+              baseImageUrl ? { prompt, baseImageUrl } : { prompt },
+            ),
+          },
+        );
+        if (!response.ok) {
+          const errBody = await response.json().catch(() => ({}));
+          throw new Error(errBody.error || `HTTP ${response.status}`);
+        }
+
+        setOptimisticMessages([]);
+        setIsStreaming(false);
+
+        queryClient.invalidateQueries({
+          queryKey: getListMessagesQueryKey(conversationId),
+        });
+        queryClient.invalidateQueries({
+          queryKey: getListConversationsQueryKey(),
+        });
+        queryClient.invalidateQueries({
+          queryKey: getGetChatStatsQueryKey(),
+        });
+        queryClient.invalidateQueries({
+          queryKey: getGetConversationQueryKey(conversationId),
+        });
+      } catch (error: any) {
+        console.error("Image error:", error);
+        setOptimisticMessages((prev) =>
+          prev.map((msg) =>
+            msg.id === tempAssistantMsgId
+              ? { ...msg, isError: true, isStreaming: false }
+              : msg,
+          ),
+        );
+        setIsStreaming(false);
+        toast({
+          title: "Could not create image",
+          description: error.message || "Try again in a moment.",
+          variant: "destructive",
+        });
+      }
+    },
+    [conversationId, isStreaming, queryClient, toast],
+  );
+
   const stopStreaming = useCallback(() => {
     if (abortControllerRef.current) {
       abortControllerRef.current.abort();
@@ -174,6 +261,7 @@ export function useChat(conversationId: number | null) {
 
   return {
     sendMessage,
+    generateImage,
     isStreaming,
     optimisticMessages,
     streamingMessage,

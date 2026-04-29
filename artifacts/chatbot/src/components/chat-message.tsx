@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils";
 import { format } from "date-fns";
 import { Message } from "@workspace/api-client-react";
 import { motion } from "framer-motion";
-import { Sparkles, User, AlertCircle, RefreshCw } from "lucide-react";
+import { Sparkles, User, AlertCircle, RefreshCw, Download } from "lucide-react";
 import { Button } from "./ui/button";
 
 interface ChatMessageProps {
@@ -49,18 +49,28 @@ export function ChatMessage({ message, onRetry }: ChatMessageProps) {
         </div>
         
         {message.imageUrl && (
-          <a
-            href={message.imageUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-block max-w-sm rounded-lg overflow-hidden border border-border bg-muted/30 hover:opacity-90 transition-opacity"
-          >
-            <img
-              src={message.imageUrl}
-              alt="attachment"
-              className="block max-h-80 w-auto object-contain"
-            />
-          </a>
+          <div className="inline-flex flex-col items-start gap-1.5">
+            <a
+              href={message.imageUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-block max-w-sm rounded-lg overflow-hidden border border-border bg-muted/30 hover:opacity-90 transition-opacity"
+            >
+              <img
+                src={message.imageUrl}
+                alt="attachment"
+                className="block max-h-80 w-auto object-contain"
+              />
+            </a>
+            <a
+              href={message.imageUrl}
+              download={`z06-image-${message.id}.png`}
+              className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground transition-colors"
+            >
+              <Download className="w-3 h-3" />
+              Save image
+            </a>
+          </div>
         )}
 
         <div className="prose prose-sm md:prose-base dark:prose-invert max-w-none text-foreground whitespace-pre-wrap leading-relaxed">
