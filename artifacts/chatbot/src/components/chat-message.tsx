@@ -1,9 +1,9 @@
-import React, { useRef, useEffect } from "react";
+import React, { useRef, useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 import { format } from "date-fns";
 import { Message } from "@workspace/api-client-react";
 import { motion } from "framer-motion";
-import { Sparkles, User, AlertCircle, RefreshCw, Download } from "lucide-react";
+import { Sparkles, User, AlertCircle, RefreshCw, Download, Copy, Check } from "lucide-react";
 import { Button } from "./ui/button";
 
 interface ChatMessageProps {
@@ -14,8 +14,35 @@ interface ChatMessageProps {
 export function ChatMessage({ message, onRetry }: ChatMessageProps) {
   const isUser = message.role === "user";
   const isSystem = message.role === "system";
+  const [copied, setCopied] = useState(false);
 
   if (isSystem) return null;
+
+  const handleCopy = async () => {
+    if (!message.content) return;
+    try {
+      await navigator.clipboard.writeText(message.content);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1500);
+    } catch {
+      // Fallback for older browsers / restricted contexts
+      const ta = document.createElement("textarea");
+      ta.value = message.content;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        setCopied(true);
+        setTimeout(() => setCopied(false), 1500);
+      } finally {
+        document.body.removeChild(ta);
+      }
+    }
+  };
+
+  const showCopy = !isUser && !message.isStreaming && !message.isError && !!message.content;
 
   return (
     <motion.div 
@@ -79,6 +106,30 @@ export function ChatMessage({ message, onRetry }: ChatMessageProps) {
             <span className="inline-block w-1.5 h-4 ml-1 bg-primary animate-pulse-soft align-middle" />
           )}
         </div>
+
+        {showCopy && (
+          <div className="opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity">
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={handleCopy}
+              className="h-auto py-1 px-2 text-xs text-muted-foreground hover:text-foreground"
+              data-testid={`button-copy-${message.id}`}
+            >
+              {copied ? (
+                <>
+                  <Check className="w-3 h-3 mr-1" />
+                  Copied
+                </>
+              ) : (
+                <>
+                  <Copy className="w-3 h-3 mr-1" />
+                  Copy
+                </>
+              )}
+            </Button>
+          </div>
+        )}
 
         {message.isError && (
           <div className="flex items-center gap-2 mt-2 text-sm text-destructive">
