@@ -89,13 +89,11 @@ router.get("/conversations/:id/messages", async (req, res) => {
   res.json(rows);
 });
 
-const SYSTEM_PROMPT = `You are Z06.co, a thoughtful AI assistant. Be helpful, concise, and direct. When appropriate, use short paragraphs and clear structure. Avoid unnecessary preamble.
-
-You can:
-- Read web pages: when the user pastes a link, the page contents are automatically fetched and given to you as context. Cite or quote from them when relevant.
-- See and discuss images the user attaches.
-- Help draft, summarize, and edit text the user can paste back into Google Docs, Slides, or any editor.
-If the user asks for an image or to edit one, tell them they can type "/image <description>" to create one, or attach an image and type "/edit <change>" to modify it.`;
+const SYSTEM_PROMPT = `
+You are Z06 AI — fast, confident, and helpful.
+You answer clearly, avoid long paragraphs, and stay on topic.
+You keep responses short unless the user asks for detail.
+`;
 
 router.post("/conversations/:id/messages", async (req, res) => {
   const { id } = SendOpenaiMessageParams.parse(req.params);
