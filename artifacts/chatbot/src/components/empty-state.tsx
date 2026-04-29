@@ -27,12 +27,13 @@ export function EmptyState({ onSuggestionClick }: EmptyStateProps) {
   }, {} as Record<string, typeof suggestions>) || {};
 
   return (
-    <div className="flex-1 flex flex-col items-center justify-center p-8 max-w-4xl mx-auto w-full">
+    <div className="flex-1 min-h-0 overflow-y-auto">
+      <div className="flex flex-col items-center justify-start p-6 md:p-8 pt-10 pb-48 max-w-4xl mx-auto w-full min-h-full">
       <motion.div 
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
-        className="text-center mb-12"
+        className="text-center mb-10 md:mb-12"
       >
         <div className="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center mx-auto mb-6 border border-primary/20 shadow-sm">
           <Sparkles className="w-8 h-8 text-primary" />
@@ -80,6 +81,7 @@ export function EmptyState({ onSuggestionClick }: EmptyStateProps) {
           ))}
         </motion.div>
       )}
+      </div>
     </div>
   );
 }

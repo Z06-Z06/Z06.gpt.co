@@ -138,7 +138,7 @@ export default function ChatPage({ onMenuClick }: ChatPageProps) {
           </ScrollArea>
         )}
 
-        <div className="p-4 md:p-6 bg-gradient-to-t from-background via-background to-transparent absolute bottom-0 left-0 right-0 z-10 pointer-events-none">
+        <div className="px-4 pb-4 md:px-6 md:pb-6 pt-8 bg-gradient-to-t from-background via-background/95 to-transparent absolute bottom-0 left-0 right-0 z-10 pointer-events-none">
           <div className="pointer-events-auto max-w-3xl mx-auto">
             <ChatComposer 
               onSend={handleSend} 
