@@ -20,9 +20,20 @@ const queryClient = new QueryClient({
 function Router() {
   return (
     <Switch>
-      <Route path="/" component={ChatPage} />
-      <Route path="/c/:id" component={ChatPage} />
-      <Route component={NotFound} />
+      {/* Home */}
+      <Route path="/">
+        <ChatPage />
+      </Route>
+
+      {/* Chat with ID */}
+      <Route path="/c/:id">
+        {(params) => <ChatPage id={params.id} />}
+      </Route>
+
+      {/* 404 */}
+      <Route>
+        <NotFound />
+      </Route>
     </Switch>
   );
 }
@@ -43,6 +54,7 @@ function App() {
       e.preventDefault();
       triggerPanic();
     };
+
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, []);
