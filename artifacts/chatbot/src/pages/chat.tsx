@@ -22,12 +22,19 @@ export default function ChatPage({ onMenuClick }: ChatPageProps) {
   const [, setLocation] = useLocation();
   const conversationId = match ? parseInt(params.id) : null;
 
+  // FIXED: Added queryKey to satisfy React Query + TypeScript
   const { data: conversation } = useGetConversation(conversationId || 0, {
-    query: { enabled: !!conversationId }
+    query: { 
+      queryKey: ["conversation", conversationId],
+      enabled: !!conversationId 
+    }
   });
 
   const { data: serverMessages = [] } = useListMessages(conversationId || 0, {
-    query: { enabled: !!conversationId }
+    query: { 
+      queryKey: ["messages", conversationId],
+      enabled: !!conversationId 
+    }
   });
 
   const createMutation = useCreateConversation();
@@ -52,7 +59,7 @@ export default function ChatPage({ onMenuClick }: ChatPageProps) {
       }
     }
     if (imageUrl && /^\/(edit)\b/i.test(trimmed) === false && trimmed.length === 0) {
-      // image-only message handled by sendMessage path (asks model to look at it)
+      // image-only message handled by sendMessage path
     }
     sendMessage(content, imageUrl);
   };
@@ -60,7 +67,6 @@ export default function ChatPage({ onMenuClick }: ChatPageProps) {
   const scrollRef = useRef<HTMLDivElement>(null);
   const bottomRef = useRef<HTMLDivElement>(null);
 
-  // Auto-scroll to bottom when messages change or streaming updates
   useEffect(() => {
     if (bottomRef.current) {
       bottomRef.current.scrollIntoView({ behavior: "smooth" });
@@ -71,7 +77,6 @@ export default function ChatPage({ onMenuClick }: ChatPageProps) {
     if (conversationId) {
       dispatchSend(content, imageUrl);
     } else {
-      // Create new conversation first
       createMutation.mutate(
         { data: { title: content.slice(0, 40) + (content.length > 40 ? "..." : "") } },
         {
@@ -89,7 +94,6 @@ export default function ChatPage({ onMenuClick }: ChatPageProps) {
     }
   };
 
-  // Handle pending initial message after redirect
   useEffect(() => {
     if (conversationId) {
       const pendingMsg = sessionStorage.getItem("pending_initial_message");
@@ -100,23 +104,15 @@ export default function ChatPage({ onMenuClick }: ChatPageProps) {
         dispatchSend(pendingMsg, pendingImg ?? undefined);
       }
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [conversationId]);
 
-  // Combine and sort messages
   const allMessages = [...serverMessages];
-  
-  // Apply optimistic updates
-  // If we have optimistic messages, we replace the last server messages if they match
-  // or append them
   const displayMessages = [...allMessages];
-  
+
   if (optimisticMessages.length > 0) {
-    // Add the optimistic user message
     const optUserMsg = optimisticMessages[0];
     displayMessages.push(optUserMsg);
-    
-    // Add the optimistic assistant message
+
     const optAstMsg = optimisticMessages[1];
     if (optAstMsg) {
       displayMessages.push({
@@ -144,7 +140,6 @@ export default function ChatPage({ onMenuClick }: ChatPageProps) {
                   key={msg.id || `temp-${idx}`} 
                   message={msg as any} 
                   onRetry={msg.id < 0 ? () => {
-                    // Filter out this error message and resend
                     if (msg.role === "user") {
                        sendMessage(msg.content);
                     }
